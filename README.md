@@ -8,12 +8,12 @@ Too many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basi
 
 ## Tools
 
-| Firewall    | Malware & Rootkits        | Auditing        | Access Control & Sandboxing |
-| :---------- | :------------------------ | :-------------- | :-------------------------- |
-| [UFW](#ufw) | [ClamAV](#clamav)         | [Lynis](#lynis) | [AppArmor](#apparmor)       |
-|             | [Kudu](#kudu)             |                 | [SELinux](#selinux)         |
-|             | [rkhunter](#rkhunter)     |                 | [Firejail](#firejail)       |
-|             | [chkrootkit](#chkrootkit) |                 |                             |
+| Firewall & IPS        | Malware & Rootkits        | Auditing        | Access Control & Sandboxing |
+| :-------------------- | :------------------------ | :-------------- | :-------------------------- |
+| [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis) | [AppArmor](#apparmor)       |
+| [Fail2ban](#fail2ban) | [Kudu](#kudu)             |                 | [SELinux](#selinux)         |
+|                       | [rkhunter](#rkhunter)     |                 | [Firejail](#firejail)       |
+|                       | [chkrootkit](#chkrootkit) |                 |                             |
 
 ### UFW
 
@@ -340,6 +340,48 @@ firejail --help
 man firejail
 man firejail-profile
 man firetools
+```
+
+### Fail2ban
+
+[Fail2ban](https://www.fail2ban.org/) is an intrusion prevention framework that monitors log files and automatically bans IP addresses exhibiting brute-force or scanning behavior by updating firewall rules ([GitHub](https://github.com/fail2ban/fail2ban) | [Arch Wiki](https://wiki.archlinux.org/title/Fail2ban)).
+
+**Threats & issues it mitigates:**
+
+- Brute-force login attempts against SSH, FTP, mail servers, and web admin panels
+- Automated vulnerability scanning, credential stuffing, and dictionary attacks
+- Repeated HTTP errors, bad bots, and abusive traffic targeting web servers (e.g., Nginx, Apache)
+- Distributed or persistent reconnaissance by dynamically blocking offending IPs at the firewall level
+
+```bash
+# Install on Ubuntu / Debian
+sudo apt update && sudo apt install -y fail2ban
+
+# Install on Arch Linux
+sudo pacman -S --needed fail2ban
+
+# Enable and start the Fail2ban service
+sudo systemctl enable --now fail2ban
+
+# Create a local configuration (never edit jail.conf directly; it gets overwritten on updates)
+sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
+
+# Check overall status and active jails
+sudo fail2ban-client status
+
+# Check status and banned IPs for a specific jail (e.g., sshd)
+sudo fail2ban-client status sshd
+
+# List all banned IPs across all jails
+sudo fail2ban-client banned
+
+# Unban a specific IP address from a jail
+sudo fail2ban-client set sshd unbanip <IP_ADDRESS>
+
+# View help options or open the man pages
+fail2ban-client --help
+man fail2ban-client
+man jail.conf
 ```
 
 ## License
