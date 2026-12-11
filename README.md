@@ -13,7 +13,7 @@ Too many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basi
 | [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       |
 | [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         |
 |                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       |
-|                       | [chkrootkit](#chkrootkit) |                                        |                             |
+|                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |
 
 ### UFW
 
@@ -460,6 +460,32 @@ sudo pacman -Qkk
 debsums --help
 man debsums
 man rpm
+```
+
+### Bubblewrap
+
+Lightweight, unprivileged sandboxing utility that runs applications in isolated environments using kernel namespaces ([GitHub](https://github.com/containers/bubblewrap) | [Arch Wiki](https://wiki.archlinux.org/title/Bubblewrap)).
+
+**Threats & issues it mitigates:**
+
+- Untrusted or compromised applications accessing sensitive user files (such as `~/.ssh`, `~/.gnupg`, or browser profiles)
+- Privilege escalation risks associated with SUID sandboxes (Bubblewrap uses unprivileged user namespaces instead of requiring root/SUID)
+- Lateral movement or persistence by confining processes to read-only system mounts and isolated `/tmp`, `/proc`, and network namespaces
+
+```bash
+# Ubuntu / Debian
+sudo apt update && sudo apt install -y bubblewrap
+
+# Arch Linux
+sudo pacman -S --needed bubblewrap
+
+# Basic Usage
+# Run a shell inside a minimal isolated sandbox (read-only /usr, isolated /tmp and /proc, no network)
+bwrap --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 --symlink usr/bin /bin --proc /proc --dev /dev --tmpfs /tmp --unshare-all --new-session /bin/sh
+
+# View help options or open the man page
+bwrap --help
+man bwrap
 ```
 
 ## License
