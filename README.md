@@ -13,6 +13,7 @@ Too many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basi
 - [Kudu](#kudu)
 - [rkhunter](#rkhunter)
 - [chkrootkit](#chkrootkit)
+- [lynis](#lynis)
 
 ### UFW
 
@@ -190,6 +191,40 @@ sudo chkrootkit -r /mnt
 chkrootkit -h
 chkrootkit -l
 man chkrootkit
+```
+
+### Lynis
+
+[Lynis](https://cisofy.com/lynis/) is an open-source security auditing tool for Unix-based systems that evaluates system configurations, kernel settings, and installed services for hardening opportunities ([Documentation](https://cisofy.com/documentation/lynis/) | [GitHub](https://github.com/CISOfy/lynis)).
+
+**Threats & issues it detects:**
+
+- Weak or misconfigured system, kernel (`sysctl`), and authentication settings (PAM, SSH, password policies)
+- Vulnerable, outdated, or unnecessary software packages and running services
+- Improper file permissions, insecurely mounted filesystems, and missing firewall/logging configurations
+- Compliance gaps against security standards (e.g., ISO27001, PCI-DSS, HIPAA) and general hardening opportunities
+
+```bash
+# Install on Ubuntu / Debian
+sudo apt update && sudo apt install -y lynis
+
+# Install on Arch Linux
+sudo pacman -S --needed lynis
+
+# Run a full interactive system audit
+sudo lynis audit system
+
+# Run a non-interactive (quick) audit without pausing between sections
+sudo lynis audit system --quick
+
+# View the detailed scan log and findings report
+sudo cat /var/log/lynis.log
+sudo cat /var/log/lynis-report.dat
+
+# View help options, available commands, or open the man page
+lynis --help
+lynis show options
+man lynis
 ```
 
 ## License
