@@ -13,7 +13,7 @@ Too many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basi
 [UFW](https://launchpad.net/ufw) is a frontend for managing Linux firewall rules (`iptables`/`nftables`) to control incoming and outgoing network traffic.
 
 ```bash
-# Install on Ubuntu/Debian
+# Install on Ubuntu / Debian
 sudo apt update && sudo apt install -y ufw
 
 # Install & start service on Arch Linux
@@ -51,7 +51,7 @@ ufw -h
 - Infected attachments and threats hidden inside archives (`.zip`, `.rar`, `.7z`, `.tar`, `.iso`, etc.)
 
 ```bash
-# Install on Ubuntu
+# Install on Ubuntu / Debian
 sudo apt update && sudo apt install -y clamav clamav-daemon
 
 # Note: Listing all four packages is optional—clamav and clamav-daemon automatically pull in clamav-freshclam and clamdscan as dependencies
@@ -83,6 +83,31 @@ sudo clamdscan --multiscan --fdpass /path/to/scan
 # Access documentation and help for further configuration
 man clamscan
 clamscan -h
+```
+
+### Kudu
+
+[Kudu](https://usekudu.com/) is an open-source, cross-platform system maintenance and security tool featuring YARA/heuristic malware scanning, system cleanup, and one-click privacy hardening ([GitHub](https://github.com/adventdevinc/kudu) | [Releases](https://github.com/AdventDevInc/kudu/releases) | [CLI Documentation](https://github.com/adventdevinc/kudu/blob/main/CLI.md)).
+
+**Threats & issues it detects:**
+
+- PUPs, adware, spyware, trojans, and ransomware indicators (via YARA rules and heuristics)
+- Malicious persistence mechanisms (startup items, scheduled tasks, and running processes)
+- Suspicious browser extensions and privacy/security misconfigurations (firewall, encryption, telemetry)
+
+```bash
+# Install on Ubuntu / Debian (.deb from GitHub Releases)
+curl -LO https://github.com/AdventDevInc/kudu/releases/download/v3.16.0/Kudu-3.16.0-amd64.deb
+sudo apt install -y ./Kudu-3.16.0-amd64.deb
+
+# Install on Arch Linux (AUR)
+yay -S --needed kudu-app-bin
+
+# Or install the headless Linux Agent on Ubuntu / Arch Linux (systemd service)
+curl -fsSL https://raw.githubusercontent.com/adventdevinc/kudu/main/scripts/install.sh | sudo bash
+
+# Run Kudu in headless CLI mode (supports --json for scripting)
+kudu --cli --help
 ```
 
 ## License
