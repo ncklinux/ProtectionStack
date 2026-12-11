@@ -110,6 +110,34 @@ curl -fsSL https://raw.githubusercontent.com/adventdevinc/kudu/main/scripts/inst
 kudu --cli --help
 ```
 
+### rkhunter
+
+[rkhunter (Rootkit Hunter)](https://rkhunter.sourceforge.net/) is an open-source Unix-based security monitoring tool that scans for known rootkits, backdoors, and suspicious local system modifications ([Official Site](https://rkhunter.sourceforge.net/) | [Arch Wiki](https://wiki.archlinux.org/title/Rkhunter)).
+
+**Threats & issues it detects:**
+
+- Known and unknown rootkits, backdoors, sniffers, and local exploits
+- Unauthorized file modifications (by comparing SHA-1/SHA-256 hashes of critical system binaries)
+- Suspicious strings in kernel modules, hidden files in system directories, and anomalous file permissions
+
+```bash
+# Install on Ubuntu / Debian
+sudo apt update && sudo apt install -y rkhunter
+
+# Install on Arch Linux
+sudo pacman -S --needed rkhunter
+
+# Update rkhunter data files and initialize the file properties database
+sudo rkhunter --update
+sudo rkhunter --propupd
+
+# Run a full system scan (--sk skips interactive keypress prompts)
+sudo rkhunter --check --sk
+
+# View the scan log
+sudo cat /var/log/rkhunter.log
+```
+
 ## License
 
 MIT - See the [LICENSE](https://github.com/ncklinux/ProtectionStack/blob/main/LICENSE) file in this project for details.
