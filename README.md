@@ -8,6 +8,11 @@ Too many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basi
 
 ## Tools
 
+- [UFW](#ufw)
+- [ClamAV](#clamav)
+- [Kudu](#kudu)
+- [rkhunter](#rkhunter)
+
 ### UFW
 
 [UFW](https://launchpad.net/ufw) is a frontend for managing Linux firewall rules (`iptables`/`nftables`) to control incoming and outgoing network traffic.
