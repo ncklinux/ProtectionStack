@@ -12,6 +12,7 @@ Too many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basi
 - [ClamAV](#clamav)
 - [Kudu](#kudu)
 - [rkhunter](#rkhunter)
+- [chkrootkit](#chkrootkit)
 
 ### UFW
 
@@ -148,6 +149,47 @@ sudo rkhunter --check --sk
 
 # View the scan log
 sudo cat /var/log/rkhunter.log
+
+# View help options, validate config, or open the man page
+rkhunter --help
+sudo rkhunter --config-check
+man rkhunter
+```
+
+### chkrootkit
+
+[chkrootkit](http://www.chkrootkit.org/) is a lightweight, shell-based scanner that inspects system binaries, processes, and logs for local signs of rootkit tampering ([FAQ](http://www.chkrootkit.org/faq/)).
+
+**Threats & issues it detects:**
+
+- Known rootkits, worms, and Loadable Kernel Module (LKM) trojans
+- Modified or trojaned core system binaries (via signature and string checks)
+- Network interfaces running in promiscuous mode (indicating potential packet sniffers)
+- Tampering or deletions in system login logs (`lastlog`, `wtmp`, `utmp`)
+
+```bash
+# Install on Ubuntu / Debian
+sudo apt update && sudo apt install -y chkrootkit
+
+# Install on Arch Linux (from AUR, also net-tools provides netstat required by chkrootkit)
+yay -S --needed chkrootkit net-tools
+
+# Run a standard system scan
+sudo chkrootkit
+
+# Run in quiet mode (only shows warnings/INFECTED items)
+sudo chkrootkit -q
+
+# Run in expert mode (inspects binaries for suspicious strings)
+sudo chkrootkit -x
+
+# Scan an offline/mounted filesystem from a live USB
+sudo chkrootkit -r /mnt
+
+# View help options, list available tests, or open the man page
+chkrootkit -h
+chkrootkit -l
+man chkrootkit
 ```
 
 ## License
@@ -163,13 +205,11 @@ This project is currently under development, distributed FREE & WITHOUT ANY WARR
 This repository follows the [Conventional Commits](https://www.conventionalcommits.org) specification, the commit message should never exceed 100 characters and must be structured as follows:
 
 ```
-
 <type>[optional scope]: <description>
 
 [optional body]
 
 [optional footer(s)]
-
 ```
 
 ## Note
@@ -179,7 +219,3 @@ I will keep and maintain this project as open source forever! [Watch it](https:/
 ## Powered by
 
 <img height="33" style="margin-right: 3px;" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unix/unix-original.svg" /><img height="33" style="margin-right: 3px;" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" /><img height="33" style="margin-right: 3px;" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg" />
-
-```
-
-```
