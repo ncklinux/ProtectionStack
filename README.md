@@ -8,14 +8,14 @@ Too many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basi
 
 ## Tools
 
-- [UFW](#ufw)
-- [ClamAV](#clamav)
-- [Kudu](#kudu)
-- [rkhunter](#rkhunter)
-- [chkrootkit](#chkrootkit)
-- [Lynis](#Lynis)
-- [AppArmor](#apparmor)
-- [SELinux](#selinux)
+## Table of Contents
+
+| Firewall    | Malware & Rootkits        | Auditing        | Access Control & Sandboxing |
+| :---------- | :------------------------ | :-------------- | :-------------------------- |
+| [UFW](#ufw) | [ClamAV](#clamav)         | [Lynis](#lynis) | [AppArmor](#apparmor)       |
+|             | [Kudu](#kudu)             |                 | [SELinux](#selinux)         |
+|             | [rkhunter](#rkhunter)     |                 | [Firejail](#firejail)       |
+|             | [chkrootkit](#chkrootkit) |                 |                             |
 
 ### UFW
 
@@ -277,7 +277,7 @@ man aa-status
 - Exploitation of flawed daemons by confining them to their exact intended Type Enforcement and Role-Based Access Control (RBAC) boundaries
 
 ```bash
-# Ubuntu / Debian (note: Ubuntu uses AppArmor by default; installing SELinux disables AppArmor)
+# Ubuntu / Debian (note: Ubuntu uses AppArmor by default, installing SELinux disables AppArmor)
 sudo apt update && sudo apt install -y policycoreutils selinux-basics selinux-policy-default
 sudo selinux-activate
 
@@ -301,6 +301,47 @@ ps -eZ
 sestatus --help
 man selinux
 man sestatus
+```
+
+### Firejail
+
+[Firejail](https://firejail.wordpress.com/) is an SUID sandboxing tool that isolates untrusted applications (like browsers and PDF viewers) using Linux namespaces, seccomp-bpf filters, and Linux capabilities ([GitHub](https://github.com/netblue30/firejail) | [Arch Wiki](https://wiki.archlinux.org/title/Firejail)).
+
+**Threats & issues it mitigates:**
+
+- Compromised desktop applications (e.g., browsers, PDF readers, media players) reading sensitive user files, passwords, or SSH/GPG keys
+- Unauthorized network access or lateral movement by confining processes to private network namespaces or blocking networking entirely
+- Privilege escalation and kernel-level exploits via `seccomp-bpf` syscall filtering and dropped Linux capabilities
+- Persistent malware modifications to system directories by mounting core paths read-only and isolating `/home` and `/tmp`
+
+```bash
+# Install on Ubuntu / Debian (firetools is the optional GUI)
+sudo apt update && sudo apt install -y firejail firetools
+
+# Install on Arch Linux (official extra repository; firetools is the optional GUI)
+sudo pacman -S --needed firejail firetools
+
+# Run an application inside a Firejail sandbox (uses /etc/firejail/ profiles automatically)
+firejail firefox
+
+# Launch the Firetools GUI (app launcher, sandbox manager, and stats)
+firetools
+
+# Run an untrusted application with no network access and a private temporary home directory
+firejail --net=none --private vlc
+
+# Integrate Firejail with desktop launchers (creates symlinks in /usr/local/bin)
+sudo firecfg
+
+# List active sandboxes and monitor them
+firejail --list
+firemon
+
+# View help options or open the man pages
+firejail --help
+man firejail
+man firejail-profile
+man firetools
 ```
 
 ## License
