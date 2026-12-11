@@ -4,18 +4,16 @@ A practical guide to building a Linux host protection stack, covering malware sc
 
 ## Motivation
 
-Too many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basic firewall and a single signature-based scanner for complete security. This false sense of security leaves massive blind spots in system integrity, kernel hardening, and application isolation. True host protection requires defense in depth, layering complementary tools and cross-checking your system from multiple angles rather than relying on a single, standalone solution. This guide was created to bridge that gap by walking through a practical, multi-tool security stack across malware scanning, auditing, tuning, and sandboxing, spotlighting both established utilities and powerful tools that most users and admins never use.
+Too many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basic firewall and a single signature-based scanner for complete security. This false sense of security leaves massive blind spots in system integrity, kernel hardening, and application isolation. True host protection requires defense in depth, layering complementary tools and cross-checking your system from multiple angles rather than relying on a single, standalone solution. This guide was created to bridge that gap by walking through a practical, multi-tool security stack across malware scanning, auditing, tuning, and sandboxing, spotlighting both established utilities and powerful tools.
 
 ## Tools
 
-## Table of Contents
-
-| Firewall    | Malware & Rootkits        | Auditing        | Access Control & Sandboxing |
-| :---------- | :------------------------ | :-------------- | :-------------------------- |
-| [UFW](#ufw) | [ClamAV](#clamav)         | [Lynis](#lynis) | [AppArmor](#apparmor)       |
-|             | [Kudu](#kudu)             |                 | [SELinux](#selinux)         |
-|             | [rkhunter](#rkhunter)     |                 | [Firejail](#firejail)       |
-|             | [chkrootkit](#chkrootkit) |                 |                             |
+| Firewall & IPS        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing |
+| :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- |
+| [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       |
+| [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         |
+|                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       |
+|                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |
 
 ### UFW
 
@@ -342,6 +340,152 @@ firejail --help
 man firejail
 man firejail-profile
 man firetools
+```
+
+### Fail2ban
+
+[Fail2ban](https://www.fail2ban.org/) is an intrusion prevention framework that monitors log files and automatically bans IP addresses exhibiting brute-force or scanning behavior by updating firewall rules ([GitHub](https://github.com/fail2ban/fail2ban) | [Arch Wiki](https://wiki.archlinux.org/title/Fail2ban)).
+
+**Threats & issues it mitigates:**
+
+- Brute-force login attempts against SSH, FTP, mail servers, and web admin panels
+- Automated vulnerability scanning, credential stuffing, and dictionary attacks
+- Repeated HTTP errors, bad bots, and abusive traffic targeting web servers (e.g., Nginx, Apache)
+- Distributed or persistent reconnaissance by dynamically blocking offending IPs at the firewall level
+
+```bash
+# Install on Ubuntu / Debian
+sudo apt update && sudo apt install -y fail2ban
+
+# Install on Arch Linux
+sudo pacman -S --needed fail2ban
+
+# Enable and start the Fail2ban service
+sudo systemctl enable --now fail2ban
+
+# Create a local configuration (never edit jail.conf directly; it gets overwritten on updates)
+sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
+
+# Check overall status and active jails
+sudo fail2ban-client status
+
+# Check status and banned IPs for a specific jail (e.g., sshd)
+sudo fail2ban-client status sshd
+
+# List all banned IPs across all jails
+sudo fail2ban-client banned
+
+# Unban a specific IP address from a jail
+sudo fail2ban-client set sshd unbanip <IP_ADDRESS>
+
+# View help options or open the man pages
+fail2ban-client --help
+man fail2ban-client
+man jail.conf
+```
+
+### auditd
+
+[auditd](https://github.com/linux-audit/audit-userspace) is the userspace component of the Linux Auditing System for tracking low-level system calls, file access, and privilege escalation ([Arch Wiki](https://wiki.archlinux.org/title/Audit_framework)).
+
+**Threats & issues it detects:**
+
+- Unauthorized reads, writes, or attribute changes to sensitive files (e.g., `/etc/passwd`, `/etc/shadow`, `/etc/sudoers`)
+- Privilege escalation attempts and suspicious `sudo`, `su`, or `execve` system calls
+- Anomalous process activity, user logins, and policy or configuration tampering
+- Compliance and forensic gaps by maintaining tamper-evident kernel audit trails
+
+```bash
+# Install on Ubuntu / Debian
+sudo apt update && sudo apt install -y auditd audispd-plugins
+
+# Install on Arch Linux
+sudo pacman -S --needed audit
+
+# Enable and start the auditd service
+sudo systemctl enable --now auditd
+
+# List currently active audit rules
+sudo auditctl -l
+
+# Add a temporary watch rule on /etc/passwd (reads/writes/attribute changes)
+sudo auditctl -w /etc/passwd -p rwa -k passwd_changes
+
+# Search audit logs by rule key
+sudo ausearch -k passwd_changes
+
+# Generate a summary report of audit events
+sudo aureport --summary
+
+# View help options or open the man pages
+auditctl --help
+man auditd
+man auditctl
+man ausearch
+```
+
+### debsums / rpm -Va
+
+Built-in package integrity checkers (for Debian/Ubuntu and RHEL/Fedora) to verify that installed binaries and system files haven't been altered ([debsums Manpage](https://manpages.ubuntu.com/manpages/noble/man1/debsums.1.html)). _**Note:** On Arch Linux, the built-in equivalent is `pacman -Qkk`._
+
+**Threats & issues it detects:**
+
+- Tampered or trojanized system binaries replaced by rootkits or attackers
+- Unauthorized modifications to packaged libraries, scripts, and system files
+- Accidental file corruption or unexpected changes to configuration files
+
+```bash
+# Ubuntu / Debian
+sudo apt update && sudo apt install -y debsums
+
+# Check all installed packages and report only changed files
+sudo debsums -c
+
+# Check all files including configuration files
+sudo debsums -ca
+
+# RHEL / Fedora (rpm)
+# Verify all installed packages (flags differences in size, checksum, permissions, etc.)
+# Note: DNF cannot perform this file-integrity check (`dnf check` only checks the RPM database, not files on disk)
+sudo rpm -Va
+
+# Reinstall a clean package via DNF if rpm -Va flags a modified file
+sudo dnf reinstall <package_name>
+
+# Arch Linux (pacman)
+# Verify file properties and checksums for all installed packages
+sudo pacman -Qkk
+
+# View help options or open the man pages
+debsums --help
+man debsums
+man rpm
+```
+
+### Bubblewrap
+
+Lightweight, unprivileged sandboxing utility that runs applications in isolated environments using kernel namespaces ([GitHub](https://github.com/containers/bubblewrap) | [Arch Wiki](https://wiki.archlinux.org/title/Bubblewrap)).
+
+**Threats & issues it mitigates:**
+
+- Untrusted or compromised applications accessing sensitive user files (such as `~/.ssh`, `~/.gnupg`, or browser profiles)
+- Privilege escalation risks associated with SUID sandboxes (Bubblewrap uses unprivileged user namespaces instead of requiring root/SUID)
+- Lateral movement or persistence by confining processes to read-only system mounts and isolated `/tmp`, `/proc`, and network namespaces
+
+```bash
+# Ubuntu / Debian
+sudo apt update && sudo apt install -y bubblewrap
+
+# Arch Linux
+sudo pacman -S --needed bubblewrap
+
+# Basic Usage
+# Run a shell inside a minimal isolated sandbox (read-only /usr, isolated /tmp and /proc, no network)
+bwrap --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 --symlink usr/bin /bin --proc /proc --dev /dev --tmpfs /tmp --unshare-all --new-session /bin/sh
+
+# View help options or open the man page
+bwrap --help
+man bwrap
 ```
 
 ## License
