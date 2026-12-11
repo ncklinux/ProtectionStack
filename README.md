@@ -39,6 +39,52 @@ man ufw
 ufw -h
 ```
 
+### ClamAV
+
+[ClamAV](https://www.clamav.net/) is an open-source, signature-based antivirus engine for scanning files, directories, archives, and emails ([Official Documentation](https://docs.clamav.net/) | [Arch Wiki](https://wiki.archlinux.org/title/ClamAV)).
+
+**Threats it detects:**
+
+- Viruses, trojans, worms, and ransomware
+- Web shells, phishing kits, and malicious scripts
+- Microsoft Office macro viruses and mobile malware
+- Infected attachments and threats hidden inside archives (`.zip`, `.rar`, `.7z`, `.tar`, `.iso`, etc.)
+
+```bash
+# Install on Ubuntu
+sudo apt update && sudo apt install -y clamav clamav-daemon
+
+# Note: Listing all four packages is optional—clamav and clamav-daemon automatically pull in clamav-freshclam and clamdscan as dependencies
+sudo apt update && sudo apt install -y clamav clamav-freshclam clamav-daemon clamdscan
+
+
+# Install on Arch Linux
+sudo pacman -S --needed clamav
+
+# Update virus definitions manually (required before starting clamav-daemon for the first time)
+# On Ubuntu, stop the updater service first to avoid a lock error
+sudo systemctl stop clamav-freshclam
+sudo freshclam
+
+# Enable automatic signature updates and the scanning daemon
+# (Arch alternative: use clamav-freshclam-once.timer for a daily check instead of the daemon)
+sudo systemctl enable --now clamav-freshclam.service
+sudo systemctl enable --now clamav-daemon.service
+
+# Optional (Arch/systemd): enable real-time on-access scanning
+sudo systemctl enable --now clamav-clamonacc.service
+
+# Scan a directory recursively (only show infected files)
+sudo clamscan -r -i /path/to/scan
+
+# Or scan faster using the running daemon (multi-threaded)
+sudo clamdscan --multiscan --fdpass /path/to/scan
+
+# Access documentation and help for further configuration
+man clamscan
+clamscan -h
+```
+
 ## License
 
 MIT - See the [LICENSE](https://github.com/ncklinux/ProtectionStack/blob/main/LICENSE) file in this project for details.
@@ -52,11 +98,13 @@ This project is currently under development, distributed FREE & WITHOUT ANY WARR
 This repository follows the [Conventional Commits](https://www.conventionalcommits.org) specification, the commit message should never exceed 100 characters and must be structured as follows:
 
 ```
+
 <type>[optional scope]: <description>
 
 [optional body]
 
 [optional footer(s)]
+
 ```
 
 ## Note
@@ -66,3 +114,7 @@ I will keep and maintain this project as open source forever! [Watch it](https:/
 ## Powered by
 
 <img height="33" style="margin-right: 3px;" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unix/unix-original.svg" /><img height="33" style="margin-right: 3px;" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" /><img height="33" style="margin-right: 3px;" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg" />
+
+```
+
+```
