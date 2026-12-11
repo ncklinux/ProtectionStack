@@ -2,6 +2,8 @@
 
 A practical guide to building a Linux host protection stack, covering malware scanning, auditing, tuning, and sandboxing.
 
+![Screenshot](./misc/logo/logo.png)
+
 ## Motivation
 
 Too many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basic firewall and a single signature-based scanner for complete security. This false sense of security leaves massive blind spots in system integrity, kernel hardening, and application isolation. True host protection requires defense in depth, layering complementary tools and cross-checking your system from multiple angles rather than relying on a single, standalone solution. This guide was created to bridge that gap by walking through a practical, multi-tool security stack across malware scanning, auditing, tuning, and sandboxing, spotlighting both established utilities and powerful tools.

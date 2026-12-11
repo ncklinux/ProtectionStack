@@ -1,0 +1,19 @@
+# Project-specific ignores
+misc/logo/logo.svg
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor & IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary & backup files
+*.bak
+*.tmp
+*.log
