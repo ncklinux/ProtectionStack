@@ -8,12 +8,12 @@ Too many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basi
 
 ## Tools
 
-| Firewall & IPS        | Malware & Rootkits        | Auditing        | Access Control & Sandboxing |
-| :-------------------- | :------------------------ | :-------------- | :-------------------------- |
-| [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis) | [AppArmor](#apparmor)       |
-| [Fail2ban](#fail2ban) | [Kudu](#kudu)             |                 | [SELinux](#selinux)         |
-|                       | [rkhunter](#rkhunter)     |                 | [Firejail](#firejail)       |
-|                       | [chkrootkit](#chkrootkit) |                 |                             |
+| Firewall & IPS        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing |
+| :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- |
+| [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       |
+| [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         |
+|                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       |
+|                       | [chkrootkit](#chkrootkit) |                                        |                             |
 
 ### UFW
 
@@ -382,6 +382,84 @@ sudo fail2ban-client set sshd unbanip <IP_ADDRESS>
 fail2ban-client --help
 man fail2ban-client
 man jail.conf
+```
+
+### auditd
+
+[auditd](https://github.com/linux-audit/audit-userspace) is the userspace component of the Linux Auditing System for tracking low-level system calls, file access, and privilege escalation ([Arch Wiki](https://wiki.archlinux.org/title/Audit_framework)).
+
+**Threats & issues it detects:**
+
+- Unauthorized reads, writes, or attribute changes to sensitive files (e.g., `/etc/passwd`, `/etc/shadow`, `/etc/sudoers`)
+- Privilege escalation attempts and suspicious `sudo`, `su`, or `execve` system calls
+- Anomalous process activity, user logins, and policy or configuration tampering
+- Compliance and forensic gaps by maintaining tamper-evident kernel audit trails
+
+```bash
+# Install on Ubuntu / Debian
+sudo apt update && sudo apt install -y auditd audispd-plugins
+
+# Install on Arch Linux
+sudo pacman -S --needed audit
+
+# Enable and start the auditd service
+sudo systemctl enable --now auditd
+
+# List currently active audit rules
+sudo auditctl -l
+
+# Add a temporary watch rule on /etc/passwd (reads/writes/attribute changes)
+sudo auditctl -w /etc/passwd -p rwa -k passwd_changes
+
+# Search audit logs by rule key
+sudo ausearch -k passwd_changes
+
+# Generate a summary report of audit events
+sudo aureport --summary
+
+# View help options or open the man pages
+auditctl --help
+man auditd
+man auditctl
+man ausearch
+```
+
+### debsums / rpm -Va
+
+Built-in package integrity checkers (for Debian/Ubuntu and RHEL/Fedora) to verify that installed binaries and system files haven't been altered ([debsums Manpage](https://manpages.ubuntu.com/manpages/noble/man1/debsums.1.html)). _**Note:** On Arch Linux, the built-in equivalent is `pacman -Qkk`._
+
+**Threats & issues it detects:**
+
+- Tampered or trojanized system binaries replaced by rootkits or attackers
+- Unauthorized modifications to packaged libraries, scripts, and system files
+- Accidental file corruption or unexpected changes to configuration files
+
+```bash
+# Ubuntu / Debian
+sudo apt update && sudo apt install -y debsums
+
+# Check all installed packages and report only changed files
+sudo debsums -c
+
+# Check all files including configuration files
+sudo debsums -ca
+
+# RHEL / Fedora (rpm)
+# Verify all installed packages (flags differences in size, checksum, permissions, etc.)
+# Note: DNF cannot perform this file-integrity check (`dnf check` only checks the RPM database, not files on disk)
+sudo rpm -Va
+
+# Reinstall a clean package via DNF if rpm -Va flags a modified file
+sudo dnf reinstall <package_name>
+
+# Arch Linux (pacman)
+# Verify file properties and checksums for all installed packages
+sudo pacman -Qkk
+
+# View help options or open the man pages
+debsums --help
+man debsums
+man rpm
 ```
 
 ## License
