@@ -12,6 +12,13 @@ Too many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basi
 
 [UFW](https://launchpad.net/ufw) is a frontend for managing Linux firewall rules (`iptables`/`nftables`) to control incoming and outgoing network traffic.
 
+**Threats & issues it mitigates:**
+
+- Unauthorized incoming network connections and port scans (by enforcing default-deny policies)
+- Unintended exposure of local services (e.g., SSH, databases, or internal ports) to untrusted networks
+- Brute-force connection attempts (via rate-limiting rules such as `ufw limit`)
+- Suspicious or unwanted outbound traffic (when egress filtering rules are configured), with blocked attempts logged for auditing
+
 ```bash
 # Install on Ubuntu / Debian
 sudo apt update && sudo apt install -y ufw
