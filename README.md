@@ -13,7 +13,9 @@ Too many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basi
 - [Kudu](#kudu)
 - [rkhunter](#rkhunter)
 - [chkrootkit](#chkrootkit)
-- [lynis](#lynis)
+- [Lynis](#Lynis)
+- [AppArmor](#apparmor)
+- [SELinux](#selinux)
 
 ### UFW
 
@@ -225,6 +227,80 @@ sudo cat /var/log/lynis-report.dat
 lynis --help
 lynis show options
 man lynis
+```
+
+### AppArmor
+
+[AppArmor](https://apparmor.net/) is a Mandatory Access Control (MAC) framework for confining processes at the kernel level using path-based security profiles ([Documentation](https://apparmor.net/) | [Arch Wiki](https://wiki.archlinux.org/title/AppArmor)).
+
+**Threats & issues it mitigates:**
+
+- Compromised or exploited applications accessing unauthorized files, directories, or sensitive system resources
+- Privilege escalation via restricted Linux capabilities, `ptrace`, or unprivileged user namespaces
+- Unauthorized network socket, D-Bus, and inter-process communication (IPC) activity
+- Zero-day application flaws by enforcing least-privilege, per-program confinement
+
+```bash
+# Ubuntu / Debian (pre-installed and enabled by default, install extra utilities)
+sudo apt update && sudo apt install -y apparmor apparmor-utils
+
+# Arch Linux (install userspace tools and enable the service)
+sudo pacman -S --needed apparmor
+sudo systemctl enable --now apparmor.service
+# Note: Add "lsm=landlock,lockdown,yama,integrity,apparmor,bpf" to your kernel boot parameters
+
+# Check AppArmor status and loaded profiles
+sudo aa-status
+
+# Set a profile to enforce or complain (audit-only) mode
+sudo aa-enforce /etc/apparmor.d/usr.bin.example
+sudo aa-complain /etc/apparmor.d/usr.bin.example
+
+# View AppArmor denial logs
+sudo journalctl -fx -k --grep=apparmor
+
+# View help options or open the man pages
+aa-status --help
+man apparmor
+man aa-status
+```
+
+### SELinux
+
+[SELinux](https://github.com/SELinuxProject/selinux/wiki) (Security-Enhanced Linux) is a Mandatory Access Control (MAC) framework that enforces strict, label-based security policies on processes and files at the kernel level ([Official Wiki](https://github.com/SELinuxProject/selinux/wiki) | [Arch Wiki](https://wiki.archlinux.org/title/SELinux)).
+
+**Threats & issues it mitigates:**
+
+- Lateral movement and privilege escalation by isolating processes into strictly labeled domains
+- Unauthorized access to files, ports, and system objects even if a service or user account is compromised
+- Tampering with system integrity by separating Discretionary Access Control (DAC) from kernel-enforced security policies
+- Exploitation of flawed daemons by confining them to their exact intended Type Enforcement and Role-Based Access Control (RBAC) boundaries
+
+```bash
+# Ubuntu / Debian (note: Ubuntu uses AppArmor by default; installing SELinux disables AppArmor)
+sudo apt update && sudo apt install -y policycoreutils selinux-basics selinux-policy-default
+sudo selinux-activate
+
+# Arch Linux (not officially supported; userspace tools & policies are in the AUR)
+# Requires rebuilding core packages with SELinux support and setting the lsm= kernel parameter
+# See: https://wiki.archlinux.org/title/SELinux
+
+# Check current SELinux status and mode (Enforcing, Permissive, Disabled)
+sestatus
+getenforce
+
+# Temporarily switch between Enforcing (1) and Permissive (0) mode
+sudo setenforce 1
+sudo setenforce 0
+
+# View SELinux contexts on files and running processes
+ls -Z
+ps -eZ
+
+# View help options or open the man pages
+sestatus --help
+man selinux
+man sestatus
 ```
 
 ## License
