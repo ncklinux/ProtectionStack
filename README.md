@@ -6,9 +6,9 @@ A practical guide to building a Linux host protection stack, covering malware sc
 
 ## Motivation
 
-Too many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basic firewall and a single signature-based scanner for complete security. This false sense of security leaves massive blind spots in system integrity, kernel hardening, and application isolation. True host protection requires defense in depth, layering complementary tools and cross-checking your system from multiple angles rather than relying on a single, standalone solution. This guide was created to bridge that gap by walking through a practical, multi-tool security stack across malware scanning, auditing, tuning, and sandboxing, spotlighting both established utilities and powerful tools.
+Many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basic firewall and a single signature based scanner for complete security. This false sense of security leaves massive blind spots in system integrity, kernel hardening, and application isolation. True host protection requires defense in depth, layering complementary tools and checking your system from multiple angles rather than relying on a single, standalone solution. Explore a practical, multi security stack across malware scanning, auditing, tuning, and sandboxing, spotlighting both established utilities and powerful tools.
 
-Beyond this foundational stack, there are also custom, more powerful solutions :wink: tailored specifically to individual needs, web services, and Desktop/GUI applications. While those specialized setups can offer even deeper protection, they fall outside the scope of this guide.
+Beyond this foundational stack, there are also custom, actually more powerful solutions tailored specifically to individual needs, Web Services or APIs and Desktop/GUI applications. While those specialized setups can offer even deeper protection and isolation, they fall outside the scope of this guide.
 
 ## Tools
 
@@ -21,14 +21,14 @@ Beyond this foundational stack, there are also custom, more powerful solutions :
 
 ### UFW
 
-[UFW](https://launchpad.net/ufw) is a frontend for managing Linux firewall rules (`iptables`/`nftables`) to control incoming and outgoing network traffic.
+[UFW](https://launchpad.net/ufw) is a frontend for managing Linux firewall rules through the netfilter framework, controlling incoming, outgoing, and forwarded network traffic.
 
-**Threats & issues it mitigates:**
+**Threats & issues it can help mitigate:**
 
-- Unauthorized incoming network connections and port scans (by enforcing default-deny policies)
-- Unintended exposure of local services (e.g., SSH, databases, or internal ports) to untrusted networks
-- Brute-force connection attempts (via rate-limiting rules such as `ufw limit`)
-- Suspicious or unwanted outbound traffic (when egress filtering rules are configured), with blocked attempts logged for auditing
+- Unwanted incoming connections by applying default deny policies and specific allow rules
+- Unintended exposure of local services, such as SSH or databases, to untrusted networks
+- Repeated connection attempts, with rate limiting rules such as `ufw limit`
+- Unwanted outbound traffic, when egress filtering rules are configured
 
 ```bash
 # Install on Ubuntu / Debian
@@ -59,14 +59,14 @@ ufw -h
 
 ### ClamAV
 
-[ClamAV](https://www.clamav.net/) is an open-source, signature-based antivirus engine for scanning files, directories, archives, and emails ([Official Documentation](https://docs.clamav.net/) | [Arch Wiki](https://wiki.archlinux.org/title/ClamAV)).
+[ClamAV](https://www.clamav.net/) is an open source antivirus toolkit that scans files, directories, archives, and emails for malware using signatures and other detection methods ([Official Documentation](https://docs.clamav.net/) | [Arch Wiki](https://wiki.archlinux.org/title/ClamAV)).
 
-**Threats it detects:**
+**Threats it can help detect:**
 
-- Viruses, trojans, worms, and ransomware
-- Web shells, phishing kits, and malicious scripts
-- Microsoft Office macro viruses and mobile malware
-- Infected attachments and threats hidden inside archives (`.zip`, `.rar`, `.7z`, `.tar`, `.iso`, etc.)
+- Known viruses, trojans, worms, ransomware, and other malware
+- Some malicious scripts, web shells, and phishing content, when covered by its signatures or heuristics
+- Microsoft Office macro malware and some mobile malware
+- Malware inside supported archives, subject to scan limits and file accessibility
 
 ```bash
 # Install on Ubuntu / Debian
@@ -105,13 +105,13 @@ clamscan -h
 
 ### Kudu
 
-[Kudu](https://usekudu.com/) is an open-source, cross-platform system maintenance and security tool featuring YARA/heuristic malware scanning, system cleanup, and one-click privacy hardening ([GitHub](https://github.com/adventdevinc/kudu) | [Releases](https://github.com/AdventDevInc/kudu/releases) | [CLI Documentation](https://github.com/adventdevinc/kudu/blob/main/CLI.md)).
+[Kudu](https://usekudu.com/) is an open source, cross platform and system maintenance tool that includes malware scanning, privacy and security settings ([GitHub](https://github.com/AdventDevInc/kudu) | [Documentation](https://usekudu.com/docs)).
 
-**Threats & issues it detects:**
+**Issues it can help identify:**
 
-- PUPs, adware, spyware, trojans, and ransomware indicators (via YARA rules and heuristics)
-- Malicious persistence mechanisms (startup items, scheduled tasks, and running processes)
-- Suspicious browser extensions and privacy/security misconfigurations (firewall, encryption, telemetry)
+- Potential malware indicators, including patterns matched by available YARA rules and file heuristics
+- Suspicious startup or persistence entries and other system integrity changes
+- Some privacy and security misconfigurations through its settings review; available checks vary by operating system
 
 ```bash
 # Install on Ubuntu / Debian (.deb from GitHub Releases)
@@ -130,13 +130,13 @@ kudu --cli --help
 
 ### rkhunter
 
-[rkhunter (Rootkit Hunter)](https://rkhunter.sourceforge.net/) is an open-source Unix-based security monitoring tool that scans for known rootkits, backdoors, and suspicious local system modifications ([Official Site](https://rkhunter.sourceforge.net/) | [Arch Wiki](https://wiki.archlinux.org/title/Rkhunter)).
+[rkhunter (Rootkit Hunter)](https://rkhunter.sourceforge.net/) is an open source security scanner for Unix-like systems that checks for signs of rootkits, backdoors, and other suspicious system changes ([Official Site](https://rkhunter.sourceforge.net/) | [Arch Wiki](https://wiki.archlinux.org/title/Rkhunter)).
 
-**Threats & issues it detects:**
+**Issues it can help detect:**
 
-- Known and unknown rootkits, backdoors, sniffers, and local exploits
-- Unauthorized file modifications (by comparing SHA-1/SHA-256 hashes of critical system binaries)
-- Suspicious strings in kernel modules, hidden files in system directories, and anomalous file permissions
+- Indicators of known rootkits, backdoors, sniffers, and some exploits
+- Changes to important files compared with a stored baseline, using a configured hash function and other file properties
+- Suspicious strings in kernel modules, hidden files in system directories, and executables with unusual permissions
 
 ```bash
 # Install on Ubuntu / Debian
@@ -163,14 +163,14 @@ man rkhunter
 
 ### chkrootkit
 
-[chkrootkit](http://www.chkrootkit.org/) is a lightweight, shell-based scanner that inspects system binaries, processes, and logs for local signs of rootkit tampering ([FAQ](http://www.chkrootkit.org/faq/)).
+[chkrootkit](http://www.chkrootkit.org/) is a lightweight, shell based tool that checks a system for signs of known rootkits and related compromises ([FAQ](http://www.chkrootkit.org/faq/)).
 
-**Threats & issues it detects:**
+**Issues it can help detect:**
 
-- Known rootkits, worms, and Loadable Kernel Module (LKM) trojans
-- Modified or trojaned core system binaries (via signature and string checks)
-- Network interfaces running in promiscuous mode (indicating potential packet sniffers)
-- Tampering or deletions in system login logs (`lastlog`, `wtmp`, `utmp`)
+- Signs of known rootkits, worms, and Loadable Kernel Module (LKM) trojans
+- Known rootkit indicators in system binaries, its optional expert mode can display suspicious strings for manual review
+- Network interfaces in promiscuous mode, which may warrant investigation
+- Possible deletions from login records such as `lastlog`, `wtmp`, and `utmp`
 
 ```bash
 # Install on Ubuntu / Debian
@@ -199,14 +199,14 @@ man chkrootkit
 
 ### Lynis
 
-[Lynis](https://cisofy.com/lynis/) is an open-source security auditing tool for Unix-based systems that evaluates system configurations, kernel settings, and installed services for hardening opportunities ([Documentation](https://cisofy.com/documentation/lynis/) | [GitHub](https://github.com/CISOfy/lynis)).
+[Lynis](https://cisofy.com/lynis/) is an open source security auditing tool for Unix-like systems. It evaluates system configuration, kernel settings, and installed services, and provides hardening recommendations ([Documentation](https://cisofy.com/documentation/lynis/) | [GitHub](https://github.com/CISOfy/lynis)).
 
-**Threats & issues it detects:**
+**Issues it can help identify:**
 
-- Weak or misconfigured system, kernel (`sysctl`), and authentication settings (PAM, SSH, password policies)
-- Vulnerable, outdated, or unnecessary software packages and running services
-- Improper file permissions, insecurely mounted filesystems, and missing firewall/logging configurations
-- Compliance gaps against security standards (e.g., ISO27001, PCI-DSS, HIPAA) and general hardening opportunities
+- Weak or misconfigured system, kernel (`sysctl`), and authentication settings, such as PAM, SSH, and password policies
+- Vulnerable or outdated packages, where supported by the system’s package tools, and potentially unnecessary services
+- Insecure file permissions or filesystem mounts, and missing or weak firewall and logging configurations
+- Potential gaps against selected compliance requirements, such as PCI DSS or HIPAA, and other hardening opportunities
 
 ```bash
 # Install on Ubuntu / Debian
@@ -233,14 +233,14 @@ man lynis
 
 ### AppArmor
 
-[AppArmor](https://apparmor.net/) is a Mandatory Access Control (MAC) framework for confining processes at the kernel level using path-based security profiles ([Documentation](https://apparmor.net/) | [Arch Wiki](https://wiki.archlinux.org/title/AppArmor)).
+[AppArmor](https://apparmor.net/) is a Mandatory Access Control (MAC) framework that confines processes at the kernel level using security profiles, primarily based on file paths ([Documentation](https://apparmor.net/) | [Arch Wiki](https://wiki.archlinux.org/title/AppArmor)).
 
-**Threats & issues it mitigates:**
+**Risks it can help reduce, depending on the active profile:**
 
-- Compromised or exploited applications accessing unauthorized files, directories, or sensitive system resources
-- Privilege escalation via restricted Linux capabilities, `ptrace`, or unprivileged user namespaces
-- Unauthorized network socket, D-Bus, and inter-process communication (IPC) activity
-- Zero-day application flaws by enforcing least-privilege, per-program confinement
+- Access by compromised or exploited applications to files, directories, and other system resources beyond those permitted by the profile
+- Some privilege escalation paths by restricting Linux capabilities, `ptrace`, and, where supported and configured, unprivileged user namespaces
+- Unauthorized network, D-Bus, and other IPC activity
+- The impact of application flaws by limiting the actions and resources available to confined programs
 
 ```bash
 # Ubuntu / Debian (pre-installed and enabled by default, install extra utilities)
@@ -269,14 +269,14 @@ man aa-status
 
 ### SELinux
 
-[SELinux](https://github.com/SELinuxProject/selinux/wiki) (Security-Enhanced Linux) is a Mandatory Access Control (MAC) framework that enforces strict, label-based security policies on processes and files at the kernel level ([Official Wiki](https://github.com/SELinuxProject/selinux/wiki) | [Arch Wiki](https://wiki.archlinux.org/title/SELinux)).
+[SELinux](https://github.com/SELinuxProject/selinux/wiki) (Security-Enhanced Linux) is a Mandatory Access Control (MAC) system that enforces policy driven access controls on processes and system objects using security labels ([Official Wiki](https://github.com/SELinuxProject/selinux/wiki) | [Arch Wiki](https://wiki.archlinux.org/title/SELinux)).
 
-**Threats & issues it mitigates:**
+**Threats & issues it can help mitigate, depending on policy:**
 
-- Lateral movement and privilege escalation by isolating processes into strictly labeled domains
-- Unauthorized access to files, ports, and system objects even if a service or user account is compromised
-- Tampering with system integrity by separating Discretionary Access Control (DAC) from kernel-enforced security policies
-- Exploitation of flawed daemons by confining them to their exact intended Type Enforcement and Role-Based Access Control (RBAC) boundaries
+- Unauthorized access to files, ports, and other system objects, including after a confined service or account is compromised
+- Some privilege escalation and lateral movement by restricting what processes in a confined domain can access or do
+- Damage from exploited daemons by limiting their permitted actions through policy, primarily Type Enforcement (TE)
+- Unauthorized changes to protected files and system resources, through access controls enforced in addition to standard DAC permissions
 
 ```bash
 # Ubuntu / Debian (note: Ubuntu uses AppArmor by default, installing SELinux disables AppArmor)
@@ -307,14 +307,14 @@ man sestatus
 
 ### Firejail
 
-[Firejail](https://firejail.wordpress.com/) is an SUID sandboxing tool that isolates untrusted applications (like browsers and PDF viewers) using Linux namespaces, seccomp-bpf filters, and Linux capabilities ([GitHub](https://github.com/netblue30/firejail) | [Arch Wiki](https://wiki.archlinux.org/title/Firejail)).
+[Firejail](https://firejail.wordpress.com/) is an SUID sandboxing tool that isolates untrusted applications (like browsers and PDF viewers) using Linux namespaces, seccomp filters, and Linux capabilities ([GitHub](https://github.com/netblue30/firejail) | [Arch Wiki](https://wiki.archlinux.org/title/Firejail)).
 
 **Threats & issues it mitigates:**
 
-- Compromised desktop applications (e.g., browsers, PDF readers, media players) reading sensitive user files, passwords, or SSH/GPG keys
-- Unauthorized network access or lateral movement by confining processes to private network namespaces or blocking networking entirely
-- Privilege escalation and kernel-level exploits via `seccomp-bpf` syscall filtering and dropped Linux capabilities
-- Persistent malware modifications to system directories by mounting core paths read-only and isolating `/home` and `/tmp`
+- Compromised desktop applications (e.g. browsers, PDF readers, media players) accessing sensitive user files, passwords, or SSH/GPG keys
+- Unauthorized network access or lateral movement, which Firejail can limit through network isolation or by disabling networking
+- Seccomp syscall filtering and dropped Linux capabilities can reduce the risk of privilege escalation and kernel exploits
+- Firejail can limit malware’s ability to modify system directories by mounting them without write access and, when configured, restricting access to `/home` and `/tmp`
 
 ```bash
 # Install on Ubuntu / Debian (firetools is the optional GUI)
@@ -348,14 +348,14 @@ man firetools
 
 ### Fail2ban
 
-[Fail2ban](https://www.fail2ban.org/) is an intrusion prevention framework that monitors log files and automatically bans IP addresses exhibiting brute-force or scanning behavior by updating firewall rules ([GitHub](https://github.com/fail2ban/fail2ban) | [Arch Wiki](https://wiki.archlinux.org/title/Fail2ban)).
+[Fail2ban](https://www.fail2ban.org/) is an intrusion prevention framework that monitors log files and can ban IPs when their activity matches configured filters, typically by updating firewall rules ([GitHub](https://github.com/fail2ban/fail2ban) | [Arch Wiki](https://wiki.archlinux.org/title/Fail2ban)).
 
-**Threats & issues it mitigates:**
+**Threats & issues it can help mitigate:**
 
-- Brute-force login attempts against SSH, FTP, mail servers, and web admin panels
-- Automated vulnerability scanning, credential stuffing, and dictionary attacks
-- Repeated HTTP errors, bad bots, and abusive traffic targeting web servers (e.g., Nginx, Apache)
-- Distributed or persistent reconnaissance by dynamically blocking offending IPs at the firewall level
+- Repeated brute force login attempts against services such as SSH, FTP, Mail Servers, and Web Admin Panels
+- Vulnerability scanning, credential stuffing, and dictionary attacks that are recorded in logs and match configured filters
+- Repeated HTTP errors, bad bots, and abusive traffic targeting web servers such as Nginx and Apache, when the relevant filters are configured
+- Further connections from IP addresses identified by those filters, helping limit repeated activity from those addresses
 
 ```bash
 # Install on Ubuntu / Debian
@@ -390,14 +390,14 @@ man jail.conf
 
 ### auditd
 
-[auditd](https://github.com/linux-audit/audit-userspace) is the userspace component of the Linux Auditing System for tracking low-level system calls, file access, and privilege escalation ([Arch Wiki](https://wiki.archlinux.org/title/Audit_framework)).
+[auditd](https://github.com/linux-audit/audit-userspace) is the userspace daemon for the Linux Auditing System. It takes audit records generated by the kernel and writes them to disk, capturing whatever events the audit rules are configured to watch ([Arch Wiki](https://wiki.archlinux.org/title/Audit_framework)).
 
-**Threats & issues it detects:**
+**Activity it can help monitor:**
 
-- Unauthorized reads, writes, or attribute changes to sensitive files (e.g., `/etc/passwd`, `/etc/shadow`, `/etc/sudoers`)
-- Privilege escalation attempts and suspicious `sudo`, `su`, or `execve` system calls
-- Anomalous process activity, user logins, and policy or configuration tampering
-- Compliance and forensic gaps by maintaining tamper-evident kernel audit trails
+- Reads, writes, and attribute changes to sensitive files like `/etc/passwd`, `/etc/shadow`, and `/etc/sudoers`
+- System calls and commands tied to privilege changes, such as `sudo`, `su`, or `execve`
+- Process execution, user logins, and modifications to critical system configurations
+- Detailed audit trails that support compliance reviews and incident investigations
 
 ```bash
 # Install on Ubuntu / Debian
@@ -430,13 +430,13 @@ man ausearch
 
 ### debsums / rpm -Va
 
-Built-in package integrity checkers (for Debian/Ubuntu and RHEL/Fedora) to verify that installed binaries and system files haven't been altered ([debsums Manpage](https://manpages.ubuntu.com/manpages/noble/man1/debsums.1.html)). _**Note:** On Arch Linux, the built-in equivalent is `pacman -Qkk`._
+Package verification tools for Debian/Ubuntu and RHEL/Fedora/Rocky that compare installed package files with recorded checksums or metadata to identify unexpected changes ([debsums Manpage](https://manpages.ubuntu.com/manpages/noble/man1/debsums.1.html)). _**Note:** On Arch Linux, `pacman -Qkk` can check installed package files against local package metadata._
 
-**Threats & issues it detects:**
+**Changes they can help identify:**
 
-- Tampered or trojanized system binaries replaced by rootkits or attackers
-- Unauthorized modifications to packaged libraries, scripts, and system files
-- Accidental file corruption or unexpected changes to configuration files
+- Unexpected changes to packaged system binaries or libraries
+- Modifications to packaged scripts and other system files
+- File corruption or differences in configuration files
 
 ```bash
 # Ubuntu / Debian
@@ -468,13 +468,14 @@ man rpm
 
 ### Bubblewrap
 
-Lightweight, unprivileged sandboxing utility that runs applications in isolated environments using kernel namespaces ([GitHub](https://github.com/containers/bubblewrap) | [Arch Wiki](https://wiki.archlinux.org/title/Bubblewrap)).
+A lightweight sandboxing tool that uses Linux namespaces to create an isolated environment for applications. It commonly runs using unprivileged user namespaces, without requiring root or a SUID binary ([GitHub](https://github.com/containers/bubblewrap) | [Arch Wiki](https://wiki.archlinux.org/title/Bubblewrap)).
 
-**Threats & issues it mitigates:**
+**Risks it can help reduce, depending on configuration:**
 
-- Untrusted or compromised applications accessing sensitive user files (such as `~/.ssh`, `~/.gnupg`, or browser profiles)
-- Privilege escalation risks associated with SUID sandboxes (Bubblewrap uses unprivileged user namespaces instead of requiring root/SUID)
-- Lateral movement or persistence by confining processes to read-only system mounts and isolated `/tmp`, `/proc`, and network namespaces
+- Access by untrusted or compromised applications to sensitive files, such as `~/.ssh`, `~/.gnupg`, or browser profiles
+- Exposure of host files and system paths by limiting which directories are visible or writable inside the sandbox
+- Network access, when the application is placed in an isolated network namespace
+- Changes to host files, when writable paths are restricted and system mounts are mounted without write access
 
 ```bash
 # Ubuntu / Debian
