@@ -18,6 +18,7 @@ Beyond this foundational stack, there are also custom, actually more powerful so
 | [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         |
 |                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       |
 |                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |
+|                       |                           |                                        | [Flatseal](#flatseal)       |
 
 ### UFW
 
@@ -493,6 +494,24 @@ bwrap --help
 man bwrap
 ```
 
+### Flatseal
+
+A graphical tool for viewing and changing Flatpak application permissions ([GitHub](https://github.com/tchx84/flatseal) | [Flathub](https://flathub.org/apps/com.github.tchx84.Flatseal) | [Documentation](https://github.com/tchx84/Flatseal/blob/master/DOCUMENTATION.md)).
+
+**Risks it can help reduce, depending on the permissions you change:**
+
+- Unnecessary access to your home directory, host files, or sensitive folders such as `~/.ssh` and `~/.gnupg`
+- Unneeded network or device access, such as webcam and microphone access
+- Excessive access to D-Bus services and other application communication channels
+
+```bash
+# Install via Flathub
+flatpak install flathub com.github.tchx84.Flatseal
+
+# Launch Flatseal
+flatpak run com.github.tchx84.Flatseal
+```
+
 ## License
 
 MIT - See the [LICENSE](https://github.com/ncklinux/ProtectionStack/blob/main/LICENSE) file in this project for details.
@@ -515,7 +534,7 @@ This repository follows the [Conventional Commits](https://www.conventionalcommi
 
 ## Note
 
-I will keep and maintain this project as open source forever! [Watch it](https://github.com/ncklinux/ProtectionStack/subscription), give it a :star: and follow me.
+I will keep and maintain this guide forever! [Watch it](https://github.com/ncklinux/ProtectionStack/subscription), give it a :star: and follow me.
 
 ## Powered by
 
