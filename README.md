@@ -8,7 +8,7 @@ A practical guide to building a Linux host protection stack, covering malware sc
 
 Many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basic firewall and a single signature based scanner for complete security. This false sense of security leaves massive blind spots in system integrity, kernel hardening, and application isolation. True host protection requires defense in depth, layering complementary tools and checking your system from multiple angles rather than relying on a single, standalone solution. Explore a practical, multi security stack across malware scanning, auditing, tuning, and sandboxing, spotlighting both established utilities and powerful tools.
 
-Beyond this foundational stack, there are also custom, actually more powerful solutions tailored specifically to individual needs, Web Services or APIs and Desktop/GUI applications. While those specialized setups can offer even deeper protection and isolation, they fall outside the scope of this guide.
+Beyond this foundational stack, more specialized (custom) solutions are available to meet particular needs, including web services, APIs, and desktop applications. These in many cases offer more targeted protection or isolation, but are outside the scope of this guide.
 
 ## Tools
 
@@ -60,7 +60,7 @@ ufw -h
 
 ### ClamAV
 
-[ClamAV](https://www.clamav.net/) is an open source antivirus toolkit that scans files, directories, archives, and emails for malware using signatures and other detection methods ([Official Documentation](https://docs.clamav.net/) | [Arch Wiki](https://wiki.archlinux.org/title/ClamAV)).
+[ClamAV](https://www.clamav.net/) is an Open Source antivirus toolkit that scans files, directories, archives, and emails for malware using signatures and other detection methods ([Official Documentation](https://docs.clamav.net/) | [Arch Wiki](https://wiki.archlinux.org/title/ClamAV)).
 
 **Threats it can help detect:**
 
@@ -106,7 +106,7 @@ clamscan -h
 
 ### Kudu
 
-[Kudu](https://usekudu.com/) is an open source, cross platform and system maintenance tool that includes malware scanning, privacy and security settings ([GitHub](https://github.com/AdventDevInc/kudu) | [Documentation](https://usekudu.com/docs)).
+[Kudu](https://usekudu.com/) is an Open Source, cross platform and system maintenance tool that includes malware scanning, privacy and security settings ([GitHub](https://github.com/AdventDevInc/kudu) | [Documentation](https://usekudu.com/docs)).
 
 **Issues it can help identify:**
 
@@ -200,7 +200,7 @@ man chkrootkit
 
 ### Lynis
 
-[Lynis](https://cisofy.com/lynis/) is an open source security auditing tool for Unix-like systems. It evaluates system configuration, kernel settings, and installed services, and provides hardening recommendations ([Documentation](https://cisofy.com/documentation/lynis/) | [GitHub](https://github.com/CISOfy/lynis)).
+[Lynis](https://cisofy.com/lynis/) is an Open Source security auditing tool for Unix-like systems. It evaluates system configuration, kernel settings, and installed services, and provides hardening recommendations ([Documentation](https://cisofy.com/documentation/lynis/) | [GitHub](https://github.com/CISOfy/lynis)).
 
 **Issues it can help identify:**
 
