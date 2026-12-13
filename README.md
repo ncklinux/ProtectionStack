@@ -10,7 +10,7 @@ Many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basic fi
 
 Beyond this foundational stack, more specialized (custom) solutions are available to meet particular needs, including web services, APIs, and desktop applications. These in many cases offer more targeted protection or isolation, but are outside the scope of this guide.
 
-## Tools
+## Overview
 
 | Firewall & IPS        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing |
 | :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- |
@@ -19,6 +19,77 @@ Beyond this foundational stack, more specialized (custom) solutions are availabl
 |                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       |
 |                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |
 |                       |                           |                                        | [Flatseal](#flatseal)       |
+
+## Security Updates
+
+Keeping your system up to date is essential for security. Install updates regularly to receive important security fixes and protect your system.
+
+```bash
+# Arch Linux
+sudo pacman -Syu # Always perform a full system upgrade; avoid pacman -Sy by itself.
+sudo paccache -r # Optional: requires the pacman-contrib package, keeps recent cached packages.
+pacman -Qdtq # Review orphan packages before removing them.
+
+# Ubuntu / Debian
+sudo apt update
+sudo apt upgrade
+sudo apt autoremove
+sudo apt clean
+
+# Raspberry Pi OS
+sudo apt update
+sudo apt full-upgrade
+sudo apt autoremove
+sudo apt clean
+
+# Fedora / Rocky Linux / RHEL
+sudo dnf upgrade
+sudo dnf autoremove
+sudo dnf clean all
+
+# openSUSE
+sudo zypper refresh
+sudo zypper update
+sudo zypper clean --all
+sudo zypper packages --unneeded # Review unneeded packages.
+
+# Slackware
+slackpkg update # Run as root (or prefix commands with sudo if configured).
+slackpkg install-new
+slackpkg upgrade-all
+slackpkg clean-system # Review the list carefully, this may identify third-party packages for removal.
+
+# Alpine Linux
+sudo apk update
+sudo apk upgrade
+sudo apk del <package> # Review and remove unneeded packages manually.
+
+# Void Linux
+sudo xbps-install -Su
+sudo xbps-remove -o # Review and remove orphaned packages.
+
+# NixOS
+sudo nix-channel --update
+sudo nixos-rebuild switch --upgrade
+sudo nix-collect-garbage -d # Optional: remove old generations
+
+# Gentoo
+sudo emerge --sync
+sudo emerge --ask --verbose --update --deep --newuse @world
+sudo emerge --ask --depclean # Review and remove unused dependencies
+
+# FreeBSD
+sudo pkg update
+sudo pkg upgrade
+sudo pkg autoremove
+sudo pkg clean -a
+
+# OpenBSD
+sudo syspatch
+sudo pkg_add -u
+```
+
+## Tools
 
 ### UFW
 
