@@ -26,7 +26,7 @@ Keeping your system up to date is essential for security. Install updates regula
 
 ```bash
 # Arch Linux
-sudo pacman -Syu # Always perform a full system upgrade; avoid pacman -Sy by itself.
+sudo pacman -Syu # Always perform a full system upgrade, avoid pacman -Sy by itself.
 sudo paccache -r # Optional: requires the pacman-contrib package, keeps recent cached packages.
 pacman -Qdtq # Review orphan packages before removing them.
 
@@ -95,6 +95,35 @@ sudo snap refresh
 flatpak update
 flatpak uninstall --unused
 ```
+
+## Security Databases and Advisories
+
+Use these online databases and resources to look up known vulnerabilities (CVEs), check if a package is affected, understand weakness types, or stay updated on active threats.
+
+### General Vulnerability Databases
+
+- **[CVE (Common Vulnerabilities and Exposures)](https://www.cve.org/)** — Public identifiers and descriptions for known cybersecurity vulnerabilities.
+- **[NVD (National Vulnerability Database)](https://nvd.nist.gov/)** — U.S. government repository with detailed CVE analysis, severity scores (CVSS), and affected products.
+- **[CISA KEV (Known Exploited Vulnerabilities)](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)** — Catalog of vulnerabilities actively being exploited in the wild (useful for prioritizing urgent updates).
+- **[OSV.dev (Open Source Vulnerabilities)](https://osv.dev/)** — Vulnerability database focused on Open Source software, with package and version specific data.
+- **[GitHub Advisory Database](https://github.com/advisories)** — Security advisories for Open Source repositories and package ecosystems (npm, pip, Go, Rust, etc.).
+
+### Advisories, Frameworks & Weakness Catalogs
+
+- **[CISA Cybersecurity Advisories](https://www.cisa.gov/news-events/cybersecurity-advisories)** — Official alerts and advisories about current threats and vulnerabilities.
+- **[MITRE ATT&CK](https://attack.mitre.org/)** — Knowledge base of real world adversary tactics and techniques.
+- **[CWE (Common Weakness Enumeration)](https://cwe.mitre.org/)** — Catalog of common software and hardware weakness types.
+
+### Linux Distribution Security Trackers
+
+- **[Ubuntu Security Notices (USN)](https://ubuntu.com/security/notices)** — Official security advisories and CVE status for Ubuntu packages.
+- **[Debian Security Tracker](https://security-tracker.debian.org/)** — Tracks CVE status across Debian releases.
+- **[Arch Linux Security Tracker](https://security.archlinux.org/)** — Lists known vulnerabilities and patched versions for Arch packages.
+- **[Red Hat Security Advisories](https://access.redhat.com/security/security-updates/)** — Security updates and CVE details for RHEL (also relevant for Rocky Linux and Fedora).
+
+### Exploit Databases
+
+- **[Exploit-DB](https://www.exploit-db.com/)** — Archive of public exploits and vulnerable software, maintained by OffSec.
 
 ## Tools
 
