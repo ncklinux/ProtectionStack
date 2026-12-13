@@ -87,6 +87,13 @@ sudo pkg clean -a
 # OpenBSD
 sudo syspatch
 sudo pkg_add -u
+
+# Snap
+sudo snap refresh
+
+# Flatpak
+flatpak update
+flatpak uninstall --unused
 ```
 
 ## Tools
