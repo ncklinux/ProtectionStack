@@ -178,10 +178,18 @@ ufw -h
 - Microsoft Office macro malware and some mobile malware
 - Malware inside supported archives, subject to scan limits and file accessibility
 
-|                                                   |                                                   |                                                   |
-| :-----------------------------------------------: | :-----------------------------------------------: | :-----------------------------------------------: |
-| ![Screenshot 1](./misc/screenshots/clamav_01.png) | ![Screenshot 2](./misc/screenshots/clamav_02.png) | ![Screenshot 3](./misc/screenshots/clamav_03.png) |
-| ![Screenshot 4](./misc/screenshots/clamav_04.png) | ![Screenshot 5](./misc/screenshots/clamav_05.png) | ![Screenshot 6](./misc/screenshots/clamav_06.png) |
+<table>
+  <tr>
+    <td><img src="./misc/screenshots/clamav_01.png" alt="Screenshot 1"></td>
+    <td><img src="./misc/screenshots/clamav_02.png" alt="Screenshot 2"></td>
+    <td><img src="./misc/screenshots/clamav_03.png" alt="Screenshot 3"></td>
+  </tr>
+  <tr>
+    <td><img src="./misc/screenshots/clamav_04.png" alt="Screenshot 4"></td>
+    <td><img src="./misc/screenshots/clamav_05.png" alt="Screenshot 5"></td>
+    <td><img src="./misc/screenshots/clamav_06.png" alt="Screenshot 6"></td>
+  </tr>
+</table>
 
 ```bash
 # Install on Ubuntu / Debian
