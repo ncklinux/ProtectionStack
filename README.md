@@ -178,10 +178,18 @@ ufw -h
 - Microsoft Office macro malware and some mobile malware
 - Malware inside supported archives, subject to scan limits and file accessibility
 
-|                                                   |                                                   |                                                   |
-| :-----------------------------------------------: | :-----------------------------------------------: | :-----------------------------------------------: |
-| ![Screenshot 1](./misc/screenshots/clamav_01.png) | ![Screenshot 2](./misc/screenshots/clamav_02.png) | ![Screenshot 3](./misc/screenshots/clamav_03.png) |
-| ![Screenshot 4](./misc/screenshots/clamav_04.png) | ![Screenshot 5](./misc/screenshots/clamav_05.png) | ![Screenshot 6](./misc/screenshots/clamav_06.png) |
+<table>
+  <tr>
+    <td><img src="./misc/screenshots/clamav_01.png" alt="Screenshot 1"></td>
+    <td><img src="./misc/screenshots/clamav_02.png" alt="Screenshot 2"></td>
+    <td><img src="./misc/screenshots/clamav_03.png" alt="Screenshot 3"></td>
+  </tr>
+  <tr>
+    <td><img src="./misc/screenshots/clamav_04.png" alt="Screenshot 4"></td>
+    <td><img src="./misc/screenshots/clamav_05.png" alt="Screenshot 5"></td>
+    <td><img src="./misc/screenshots/clamav_06.png" alt="Screenshot 6"></td>
+  </tr>
+</table>
 
 ```bash
 # Install on Ubuntu / Debian
@@ -206,6 +214,23 @@ sudo systemctl enable --now clamav-daemon.service
 
 # Optional (Arch/systemd): enable real-time on-access scanning
 sudo systemctl enable --now clamav-clamonacc.service
+
+# We need to edit the ClamAV daemon configuration file
+sudo vim /etc/clamav/clamd.conf
+# Required: exclude the clamd user to prevent infinite scanning loops
+OnAccessExcludeUname clamav
+# Required: specify at least one directory to watch (recursively)
+OnAccessIncludePath /home
+# Save and exit
+:wq
+
+# Make sure that the quarantine directory exists so moving detections doesn't fail later
+sudo mkdir -p /root/quarantine
+
+# Restart both services and check the status
+sudo systemctl restart clamav-daemon
+sudo systemctl restart clamav-clamonacc.service
+sudo systemctl status clamav-clamonacc.service
 
 # Scan a directory recursively (only show infected files)
 sudo clamscan -r -i /path/to/scan
