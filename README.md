@@ -138,6 +138,8 @@ Use these online databases and resources to look up known vulnerabilities (CVEs)
 - Repeated connection attempts, with rate limiting rules such as `ufw limit`
 - Unwanted outbound traffic, when egress filtering rules are configured
 
+![Screenshot](./misc/screenshots/ufw.png)
+
 ```bash
 # Install on Ubuntu / Debian
 sudo apt update && sudo apt install -y ufw
@@ -175,6 +177,11 @@ ufw -h
 - Some malicious scripts, web shells, and phishing content, when covered by its signatures or heuristics
 - Microsoft Office macro malware and some mobile malware
 - Malware inside supported archives, subject to scan limits and file accessibility
+
+|                                                   |                                                   |                                                   |
+| :-----------------------------------------------: | :-----------------------------------------------: | :-----------------------------------------------: |
+| ![Screenshot 1](./misc/screenshots/clamav_01.png) | ![Screenshot 2](./misc/screenshots/clamav_02.png) | ![Screenshot 3](./misc/screenshots/clamav_03.png) |
+| ![Screenshot 4](./misc/screenshots/clamav_04.png) | ![Screenshot 5](./misc/screenshots/clamav_05.png) | ![Screenshot 6](./misc/screenshots/clamav_06.png) |
 
 ```bash
 # Install on Ubuntu / Debian
