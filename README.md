@@ -253,6 +253,25 @@ clamscan -h
 - Suspicious startup or persistence entries and other system integrity changes
 - Some privacy and security misconfigurations through its settings review; available checks vary by operating system
 
+![Screenshot](./misc/screenshots/kudu_09.png)
+
+<table>
+  <tr>
+    <td><img src="./misc/screenshots/kudu_01.png" alt="Screenshot 1"></td>
+    <td><img src="./misc/screenshots/kudu_02.png" alt="Screenshot 2"></td>
+    <td><img src="./misc/screenshots/kudu_03.png" alt="Screenshot 3"></td>
+    <td><img src="./misc/screenshots/kudu_04.png" alt="Screenshot 3"></td>
+    <td><img src="./misc/screenshots/kudu_05.png" alt="Screenshot 3"></td>
+  </tr>
+  <tr>
+    <td><img src="./misc/screenshots/kudu_06.png" alt="Screenshot 4"></td>
+    <td><img src="./misc/screenshots/kudu_07.png" alt="Screenshot 5"></td>
+    <td><img src="./misc/screenshots/kudu_08.png" alt="Screenshot 6"></td>
+    <td><img src="./misc/screenshots/kudu_09.png" alt="Screenshot 6"></td>
+    <td><img src="./misc/screenshots/kudu_10.png" alt="Screenshot 6"></td>
+  </tr>
+</table>
+
 ```bash
 # Install on Ubuntu / Debian (.deb from GitHub Releases)
 curl -LO https://github.com/AdventDevInc/kudu/releases/download/v3.16.0/Kudu-3.16.0-amd64.deb
