@@ -207,6 +207,23 @@ sudo systemctl enable --now clamav-daemon.service
 # Optional (Arch/systemd): enable real-time on-access scanning
 sudo systemctl enable --now clamav-clamonacc.service
 
+# We need to edit the ClamAV daemon configuration file
+sudo vim /etc/clamav/clamd.conf
+# Required: exclude the clamd user to prevent infinite scanning loops
+OnAccessExcludeUname clamav
+# Required: specify at least one directory to watch (recursively)
+OnAccessIncludePath /home
+# Save and exit
+:wq
+
+# Make sure that the quarantine directory exists so moving detections doesn't fail later
+sudo mkdir -p /root/quarantine
+
+# Restart both services and check the status
+sudo systemctl restart clamav-daemon
+sudo systemctl restart clamav-clamonacc.service
+sudo systemctl status clamav-clamonacc.service
+
 # Scan a directory recursively (only show infected files)
 sudo clamscan -r -i /path/to/scan
 
