@@ -12,13 +12,13 @@ Beyond this foundational stack, more specialized (custom) solutions are availabl
 
 ## Overview
 
-| Firewall & IPS        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing |
-| :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- |
-| [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       |
-| [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         |
-|                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       |
-|                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |
-|                       |                           |                                        | [Flatseal](#flatseal)       |
+| Firewall & IPS        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing | UIs |
+| :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- | :-------------------------- |
+| [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       | |
+| [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         | |
+|                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       | |
+|                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   | |
+|                       |                           |                                        | [Flatseal](#flatseal)       | |
 
 ## Security Updates
 
