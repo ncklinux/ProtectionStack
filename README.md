@@ -12,13 +12,13 @@ Beyond this foundational stack, more specialized (custom) solutions are availabl
 
 ## Overview
 
-| Firewall & IPS        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing | UIs                         |
-| :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- | :-------------------------- |
-| [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       |                             |
-| [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         |                             |
-|                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       |                             |
-|                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |                             |
-|                       |                           |                                        | [Flatseal](#flatseal)       |                             |
+| Firewall & IPS        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing | UIs               |
+| :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- | :---------------- |
+| [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       | [ClamUI](#clamui) |
+| [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         |                   |
+|                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       |                   |
+|                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |                   |
+|                       |                           |                                        | [Flatseal](#flatseal)       |                   |
 
 ## Security Updates
 
@@ -668,6 +668,52 @@ flatpak install flathub com.github.tchx84.Flatseal
 
 # Launch Flatseal
 flatpak run com.github.tchx84.Flatseal
+```
+
+### ClamUI
+
+[ClamUI](https://clamui.com/) is an Open Source, native Linux desktop interface for the ClamAV antivirus engine ([GitHub](https://github.com/linx-systems/clamui)). It wraps your host ClamAV installation in a graphical UI without bundling its own engine or virus definitions ([Flathub](https://flathub.org/de/apps/io.github.linx_systems.ClamUI)).
+
+**Issues it can help detect and manage:**
+
+- Viruses, trojans, and other malware in files and directories using saved scan profiles (quick scan, full system, or custom targets)
+- Suspicious files isolated in a hash verified quarantine, with optional manual VirusTotal lookups for extra analysis
+- Host security gaps via integrated system security audits (checking ClamAV health, firewall status, MAC enforcement, SSH hardening, and more)
+- Ongoing threats through scheduled scans, optional live scanning, and file manager integration
+
+<table>
+  <tr>
+    <td><img src="./misc/screenshots/clamui_01.png"></td>
+    <td><img src="./misc/screenshots/clamui_02.png"></td>
+    <td><img src="./misc/screenshots/clamui_03.png"></td>
+    <td><img src="./misc/screenshots/clamui_04.png"></td>
+  </tr>
+  <tr>
+    <td><img src="./misc/screenshots/clamui_05.png"></td>
+    <td><img src="./misc/screenshots/clamui_06.png"></td>
+    <td><img src="./misc/screenshots/clamui_07.png"></td>
+    <td><img src="./misc/screenshots/clamui_08.png"></td>
+  </tr>
+</table>
+
+```bash
+# Install Flatpak
+sudo apt install flatpak
+
+# Add the Flathub repository (if not already configured)
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+# Install ClamUI via Flatpak
+flatpak install flathub io.github.linx_systems.ClamUI
+
+# Run ClamUI
+flatpak run io.github.linx_systems.ClamUI
+
+# Optional, grant Flatpak access to an additional directory for scanning
+flatpak override --filesystem=/path/to/directory io.github.linx_systems.ClamUI
+
+# Update ClamUI
+flatpak update io.github.linx_systems.ClamUI
 ```
 
 ## License
