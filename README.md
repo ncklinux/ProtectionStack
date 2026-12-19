@@ -681,7 +681,25 @@ flatpak run com.github.tchx84.Flatseal
 - Host security gaps via integrated system security audits (checking ClamAV health, firewall status, MAC enforcement, SSH hardening, and more)
 - Ongoing threats through scheduled scans, optional live scanning, and file manager integration
 
+<table>
+  <tr>
+    <td><img src="./misc/screenshots/clamui_01.png"></td>
+    <td><img src="./misc/screenshots/clamui_02.png"></td>
+    <td><img src="./misc/screenshots/clamui_03.png"></td>
+    <td><img src="./misc/screenshots/clamui_04.png"></td>
+  </tr>
+  <tr>
+    <td><img src="./misc/screenshots/clamui_05.png"></td>
+    <td><img src="./misc/screenshots/clamui_06.png"></td>
+    <td><img src="./misc/screenshots/clamui_07.png"></td>
+    <td><img src="./misc/screenshots/clamui_08.png"></td>
+  </tr>
+</table>
+
 ```bash
+# Install Flatpak
+sudo apt install flatpak
+
 # Add the Flathub repository (if not already configured)
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
