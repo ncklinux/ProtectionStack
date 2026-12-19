@@ -729,13 +729,11 @@ This project is currently under development, distributed FREE & WITHOUT ANY WARR
 This repository follows the [Conventional Commits](https://www.conventionalcommits.org) specification, the commit message should never exceed 100 characters and must be structured as follows:
 
 ```
-
 <type>[optional scope]: <description>
 
 [optional body]
 
 [optional footer(s)]
-
 ```
 
 ## Note
@@ -745,7 +743,3 @@ I will keep and maintain this guide forever! [Watch it](https://github.com/nckli
 ## Powered by
 
 <img height="33" style="margin-right: 3px;" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unix/unix-original.svg" /><img height="33" style="margin-right: 3px;" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" /><img height="33" style="margin-right: 3px;" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg" />
-
-```
-
-```
