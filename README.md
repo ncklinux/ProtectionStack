@@ -12,7 +12,7 @@ Beyond this foundational stack, more specialized (custom) solutions are availabl
 
 ## Overview
 
-| Firewall & IPS        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing | UIs               |
+| Firewall & IPs        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing | UIs               |
 | :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- | :---------------- |
 | [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       | [ClamUI](#clamui) |
 | [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         |                   |
