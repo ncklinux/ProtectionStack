@@ -10,19 +10,21 @@ Many GNU/Linux users install UFW and ClamAV and stop there, mistaking a basic fi
 
 Beyond this foundational stack, more specialized (custom) solutions are available to meet particular needs, including web services, APIs, and desktop applications. These in many cases offer more targeted protection or isolation, but are outside the scope of this guide.
 
+Gufw
+
 ## Overview
 
-| Firewall & IPS        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing | UIs               |
+| Firewall & IPs        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing | UIs               |
 | :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- | :---------------- |
 | [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       | [ClamUI](#clamui) |
-| [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         |                   |
+| [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         | [Gufw](#gufw)     |
 |                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       |                   |
 |                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |                   |
 |                       |                           |                                        | [Flatseal](#flatseal)       |                   |
 
 ## Security Updates
 
-Keeping your system up to date is essential for security. Install updates regularly to receive important security fixes and protect your system.
+Protect your system against emerging threats by installing updates regularly, ensuring you always receive the latest security fixes and improvements.
 
 ```bash
 # Arch Linux
@@ -709,11 +711,51 @@ flatpak install flathub io.github.linx_systems.ClamUI
 # Run ClamUI
 flatpak run io.github.linx_systems.ClamUI
 
-# Optional, grant Flatpak access to an additional directory for scanning
+# Optional: grant Flatpak access to an additional directory for scanning
 flatpak override --filesystem=/path/to/directory io.github.linx_systems.ClamUI
 
 # Update ClamUI
 flatpak update io.github.linx_systems.ClamUI
+```
+
+### Gufw
+
+[Gufw](https://costales.github.io/projects/gufw/) is a lightweight GTK graphical frontend for UFW (Uncomplicated Firewall) ([GitHub](https://github.com/costales/gufw), [Arch Linux](https://archlinux.org/packages/extra/any/gufw/)). Written in Python, it manages local UFW policies over Netfilter (`nftables` or `iptables`) without needing to write raw firewall rules from the terminal.
+
+**Issues it can help detect and manage:**
+
+- Exposed local ports and unsolicited inbound traffic through default deny incoming and allow outgoing policies
+- Different network trust levels using switchable firewall profiles (Home, Office, and Public)
+- Service and port access control via preconfigured application rules, custom port ranges, IP filtering, and rate limiting
+- Active listening sockets and open network connections shown directly in the built in listening report and event log
+
+<table>
+  <tr>
+    <td><img src="./misc/screenshots/gufw_01.png"></td>
+    <td><img src="./misc/screenshots/gufw_02.png"></td>
+    <td><img src="./misc/screenshots/gufw_03.png"></td>
+  </tr>
+</table>
+
+```bash
+# Install on Debian / Ubuntu (UFW is pulled in as a dependency)
+sudo apt update && sudo apt install gufw
+
+# Install on Arch Linux (UFW is pulled in as a dependency)
+sudo pacman -S gufw
+
+# Enable and start the UFW service on Arch Linux
+sudo systemctl enable --now ufw.service
+
+# Optional: allow SSH before turning the firewall on if managing a remote host
+sudo ufw allow OpenSSH
+
+# Enable UFW and verify active rules
+sudo ufw enable
+sudo ufw status verbose
+
+# Launch Gufw
+gufw
 ```
 
 ## License
