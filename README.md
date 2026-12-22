@@ -14,13 +14,13 @@ Gufw
 
 ## Overview
 
-| Firewall & IPs        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing | UIs               |
-| :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- | :---------------- |
-| [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       | [ClamUI](#clamui) |
-| [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         | [Gufw](#gufw)     |
-|                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       |                   |
-|                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |                   |
-|                       |                           |                                        | [Flatseal](#flatseal)       |                   |
+| Firewall & IPs        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing | UIs                      |
+| :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- | :----------------------- |
+| [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       | [ClamUI](#clamui)        |
+| [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         | [Gufw](#gufw)            |
+|                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       | [Fail2banUI](#fail2banui) |
+|                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |                          |
+|                       |                           |                                        | [Flatseal](#flatseal)       |                          |
 
 ## Security Updates
 
@@ -544,9 +544,56 @@ sudo fail2ban-client banned
 sudo fail2ban-client set sshd unbanip <IP_ADDRESS>
 
 # View help options or open the man pages
-fail2ban-client --help
+fail2ban-client -h
 man fail2ban-client
 man jail.conf
+```
+
+### Fail2banUI
+
+[Fail2banUI](https://github.com/swissmakers/fail2ban-ui) is a lightweight web interface for monitoring Fail2ban jails, viewing active bans, and managing IP addresses ([GitHub](https://github.com/swissmakers/fail2ban-ui) | [Docker Hub](https://hub.docker.com/r/swissmakers/fail2ban-ui)).
+
+**Key features & use cases:**
+
+- Monitoring active Fail2ban jails and banned IP addresses from a clean dashboard
+- Unbanning IP addresses quickly when legitimate users or services get locked out
+- Viewing and adjusting jail settings without manually editing configuration files over SSH
+- Managing a local Fail2ban instance or multiple remote servers from one place
+
+```bash
+# Run Fail2ban UI using Docker
+sudo docker run -d --name fail2ban-ui --restart unless-stopped --network=host -v /opt/fail2ban-ui:/config -v /etc/fail2ban:/etc/fail2ban -v /var/run/fail2ban:/var/run/fail2ban -v /var/log:/var/log:ro swissmakers/fail2ban-ui:latest
+
+# Or deploy using Docker Compose (save as docker-compose.yml first)
+cat << 'EOF' > docker-compose.yml
+services:
+  fail2ban-ui:
+    image: swissmakers/fail2ban-ui:latest
+    container_name: fail2ban-ui
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - /opt/fail2ban-ui:/config
+      - /etc/fail2ban:/etc/fail2ban
+      - /var/run/fail2ban:/var/run/fail2ban
+      - /var/log:/var/log:ro
+EOF
+
+# Or use Vim and paste the above docker-compose.yml content
+cd ~/Downloads
+vim docker-compose.yml
+
+# Run it in the background
+sudo docker compose up -d
+
+# Check container logs
+sudo docker logs -f fail2ban-ui
+
+# Access securely from your local machine via an SSH tunnel (recommended for remote servers and VMs)
+ssh -L 8080:localhost:8080 <USER>@<VM_IP>
+
+# Open in your browser (use http://<VM_IP>:8080 instead if accessing directly on a local network or VPN)
+# http://localhost:8080
 ```
 
 ### auditd
