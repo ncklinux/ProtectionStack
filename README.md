@@ -18,7 +18,7 @@ Gufw
 | :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- | :----------------------- |
 | [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       | [ClamUI](#clamui)        |
 | [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         | [Gufw](#gufw)            |
-|                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       | [Fail2banUI](fail2banui) |
+|                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       | [Fail2banUI](#fail2banui) |
 |                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |                          |
 |                       |                           |                                        | [Flatseal](#flatseal)       |                          |
 
