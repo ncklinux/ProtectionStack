@@ -14,13 +14,13 @@ Gufw
 
 ## Overview
 
-| Firewall & IPs        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing | UIs                      |
-| :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- | :----------------------- |
-| [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       | [ClamUI](#clamui)        |
-| [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         | [Gufw](#gufw)            |
+| Firewall & IPs        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing | UIs                       |
+| :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- | :------------------------ |
+| [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       | [ClamUI](#clamui)         |
+| [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         | [Gufw](#gufw)             |
 |                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       | [Fail2banUI](#fail2banui) |
-|                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |                          |
-|                       |                           |                                        | [Flatseal](#flatseal)       |                          |
+|                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |                           |
+|                       |                           |                                        | [Flatseal](#flatseal)       |                           |
 
 ## Security Updates
 
@@ -559,6 +559,21 @@ man jail.conf
 - Unbanning IP addresses quickly when legitimate users or services get locked out
 - Viewing and adjusting jail settings without manually editing configuration files over SSH
 - Managing a local Fail2ban instance or multiple remote servers from one place
+
+<table>
+  <tr>
+    <td><img src="./misc/screenshots/fail2banui_01.png"></td>
+    <td><img src="./misc/screenshots/fail2banui_02.png"></td>
+    <td><img src="./misc/screenshots/fail2banui_03.png"></td>
+    <td><img src="./misc/screenshots/fail2banui_04.png"></td>
+  </tr>
+  <tr>
+    <td><img src="./misc/screenshots/fail2banui_05.png"></td>
+    <td><img src="./misc/screenshots/fail2banui_06.png"></td>
+    <td><img src="./misc/screenshots/fail2banui_07.png"></td>
+    <td><img src="./misc/screenshots/fail2banui_08.png"></td>
+  </tr>
+</table>
 
 ```bash
 # Run Fail2ban UI using Docker
