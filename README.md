@@ -14,13 +14,13 @@ Gufw
 
 ## Overview
 
-| Firewall & IPs        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing | UIs                        |
-| :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- | :------------------------- |
-| [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       | [ClamUI](#clamui)          |
-| [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         | [Gufw](#gufw)              |
-|                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       | [Fail2ban UI](fail2ban ui) |
-|                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |                            |
-|                       |                           |                                        | [Flatseal](#flatseal)       |                            |
+| Firewall & IPs        | Malware & Rootkits        | Auditing                               | Access Control & Sandboxing | UIs                      |
+| :-------------------- | :------------------------ | :------------------------------------- | :-------------------------- | :----------------------- |
+| [UFW](#ufw)           | [ClamAV](#clamav)         | [Lynis](#lynis)                        | [AppArmor](#apparmor)       | [ClamUI](#clamui)        |
+| [Fail2ban](#fail2ban) | [Kudu](#kudu)             | [auditd](#auditd)                      | [SELinux](#selinux)         | [Gufw](#gufw)            |
+|                       | [rkhunter](#rkhunter)     | [debsums / rpm -Va](#debsums--rpm--va) | [Firejail](#firejail)       | [Fail2banUI](fail2banui) |
+|                       | [chkrootkit](#chkrootkit) |                                        | [Bubblewrap](#bubblewrap)   |                          |
+|                       |                           |                                        | [Flatseal](#flatseal)       |                          |
 
 ## Security Updates
 
@@ -549,9 +549,9 @@ man fail2ban-client
 man jail.conf
 ```
 
-### Fail2ban UI
+### Fail2banUI
 
-[Fail2ban UI](https://github.com/swissmakers/fail2ban-ui) is a lightweight web interface for monitoring Fail2ban jails, viewing active bans, and managing IP addresses ([GitHub](https://github.com/swissmakers/fail2ban-ui) | [Docker Hub](https://hub.docker.com/r/swissmakers/fail2ban-ui)).
+[Fail2banUI](https://github.com/swissmakers/fail2ban-ui) is a lightweight web interface for monitoring Fail2ban jails, viewing active bans, and managing IP addresses ([GitHub](https://github.com/swissmakers/fail2ban-ui) | [Docker Hub](https://hub.docker.com/r/swissmakers/fail2ban-ui)).
 
 **Key features & use cases:**
 
