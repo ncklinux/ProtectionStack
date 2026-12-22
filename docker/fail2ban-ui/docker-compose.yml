@@ -1,0 +1,11 @@
+services:
+  fail2ban-ui:
+    image: swissmakers/fail2ban-ui:latest
+    container_name: fail2ban-ui
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - /opt/fail2ban-ui:/config
+      - /etc/fail2ban:/etc/fail2ban
+      - /var/run/fail2ban:/var/run/fail2ban
+      - /var/log:/var/log:ro
