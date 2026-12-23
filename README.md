@@ -403,6 +403,8 @@ man lynis
 - Unauthorized network, D-Bus, and other IPC activity
 - The impact of application flaws by limiting the actions and resources available to confined programs
 
+![Screenshot](./misc/screenshots/apparmor.png)
+
 ```bash
 # Ubuntu / Debian (pre-installed and enabled by default, install extra utilities)
 sudo apt update && sudo apt install -y apparmor apparmor-utils
