@@ -728,6 +728,19 @@ A graphical tool for viewing and changing Flatpak application permissions ([GitH
 - Unneeded network or device access, such as webcam and microphone access
 - Excessive access to D-Bus services and other application communication channels
 
+<table>
+  <tr>
+    <td><img src="./misc/screenshots/flatseal_01.png"></td>
+    <td><img src="./misc/screenshots/flatseal_02.png"></td>
+    <td><img src="./misc/screenshots/flatseal_03.png"></td>
+  </tr>
+  <tr>
+    <td><img src="./misc/screenshots/flatseal_04.png"></td>
+    <td><img src="./misc/screenshots/flatseal_05.png"></td>
+    <td><img src="./misc/screenshots/flatseal_06.png"></td>
+  </tr>
+</table>
+
 ```bash
 # Install via Flathub
 flatpak install flathub com.github.tchx84.Flatseal
